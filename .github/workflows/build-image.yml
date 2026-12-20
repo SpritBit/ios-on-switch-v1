@@ -13,8 +13,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: List installed Xcode versions
-        run: ls -d /Applications/Xcode*.app
-
+        run: |
+          ls -l /Applications | grep -i xcode
+          sudo du -sh /Applications/Xcode_27*.app /Library/Developer/CoreSimulator 2>/dev/null
+          df -h /
+          
       - name: Select Xcode 27.2
         run: |
           sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
