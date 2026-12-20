@@ -20,6 +20,12 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
           xcodebuild -version
 
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /Applications/Xcode_16*.app /Applications/Xcode_26*.app
+          df -h /
+
       - name: Install Bazelisk
         run: brew install bazelisk
 
