@@ -1,7 +1,7 @@
 name: build-image
 
 on:
-  workflow_dispatch:   # run manually from the Actions tab
+  workflow_dispatch:
 
 jobs:
   build:
@@ -23,7 +23,7 @@ jobs:
       - name: Free disk space
         run: |
           df -h /
-          sudo rm -rf /Applications/Xcode_16*.app /Applications/Xcode_26*.app
+          sudo rm -rf /Applications/Xcode_27.0*.app /Applications/Xcode_27.1*.app /Applications/Xcode_27.3*.app /Applications/Xcode_27.app
           df -h /
 
       - name: Install Bazelisk
@@ -38,8 +38,11 @@ jobs:
       - name: Find the built image
         run: find -L . \( -name '*.img' -o -name '*.bin' \) -size +100M -print
 
-      # - name: Upload the image
-      #   uses: actions/upload-artifact@v4
-      #   with:
-      #     name: ios-switch-v1-image
-      #     path: PATH/TO/THE/IMAGE
+      - name: Check the image output
+        run: ls -la bazel-out/darwin_arm64-fastbuild/bin/install/packed_image/switchroot/ios/
+
+      - name: Upload the image
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-switch-v1-image
+          path: bazel-out/darwin_arm64-fastbuild/bin/install/packed_image/switchroot/ios/IOS17.SII.*
