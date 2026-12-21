@@ -34,7 +34,7 @@ jobs:
         run: xcodebuild -downloadComponent MetalToolchain
 
       - name: Build the image
-        run: bazel run //:image --config=icosa
+        run: bazel run //:image --config=icosa --config=ios27
 
       - name: Find the built image
         run: find -L . \( -name '*.img' -o -name '*.bin' \) -size +100M -print
