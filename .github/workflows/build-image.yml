@@ -20,6 +20,12 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
           xcodebuild -version
 
+      - name: Measure disk use
+        run: |
+          df -h /
+          sudo du -sh /Applications/* 2>/dev/null | sort -h | tail -15
+          sudo du -sh /Users/runner/* /Users/runner/Library/* /Users/runner/Library/Caches/* /Users/runner/Library/Developer/* /Library/* /usr/local/* /opt/homebrew/* 2>/dev/null | sort -h | tail -40
+
       - name: Free disk space
         run: |
           df -h /
