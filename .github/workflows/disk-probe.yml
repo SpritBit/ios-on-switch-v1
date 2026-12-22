@@ -1,0 +1,19 @@
+name: disk-probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: xcode-27
+    timeout-minutes: 30
+
+    steps:
+      - name: Disk usage
+        run: |
+          df -h /
+          for d in /Users/runner /Users/runner/Library /Users/runner/Library/* /Library /Library/Developer /Applications /opt /usr/local /private/var /var/folders; do
+            [ -e "$d" ] && sudo du -sk "$d" 2>/dev/null | awk '{printf "%8.1f GiB  %s\n", $1/1048576, $2}'
+          done | sort -rn | head -40
+          echo "--- largest items under /Library/Developer and /Applications"
+          sudo du -sk /Library/Developer/* /Applications/* 2>/dev/null | sort -rn | head -20 | awk '{printf "%8.1f GiB  %s\n", $1/1048576, $2}'
