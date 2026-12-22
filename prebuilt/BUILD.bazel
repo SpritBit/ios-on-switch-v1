@@ -1,0 +1,7 @@
+load(":defs.bzl", "prebuilt_dir")
+
+prebuilt_dir(
+    name = "boot_package",
+    srcs = glob(["boot/**"]),
+    visibility = ["//visibility:public"],
+)
