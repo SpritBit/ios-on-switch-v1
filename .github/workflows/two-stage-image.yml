@@ -31,11 +31,11 @@ jobs:
         run: xcodebuild -downloadComponent MetalToolchain
 
       - name: Build the boot package
-        run: bazel build --config=icosa --config=ios27 //:boot
+        run: bazel build --config=icosa --config=ios27 --//bazel:hwtest=false //:boot
 
       - name: Locate the boot package
         id: locate
-        run: echo "path=$(bazel cquery --config=icosa --config=ios27 //:boot --output=files | head -1)" >> "$GITHUB_OUTPUT"
+        run: echo "path=$(bazel cquery --config=icosa --config=ios27 --//bazel:hwtest=false //:boot --output=files | head -1)" >> "$GITHUB_OUTPUT"
 
       - name: Upload the boot package
         uses: actions/upload-artifact@v4
@@ -78,7 +78,7 @@ jobs:
           path: prebuilt/boot
 
       - name: Build the image
-        run: bazel run //:image --config=icosa --config=ios27 --//deploy:boot_package=//prebuilt:boot_package
+        run: bazel run //:image --config=icosa --config=ios27 --//bazel:hwtest=false --//deploy:boot_package=//prebuilt:boot_package
 
       - name: Check the image output
         run: find out/sd -type f -exec ls -la {} +
